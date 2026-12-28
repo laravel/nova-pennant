@@ -3,6 +3,7 @@
 namespace Laravel\Nova\PennantTool;
 
 use Closure;
+use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Nova;
 use Laravel\Nova\ResourceTool;
 use Stringable;
@@ -40,7 +41,7 @@ class PennantTool extends ResourceTool
     /**
      * Set the callback used to determine if the resource tool can be updated.
      *
-     * @param  (\Closure(\Laravel\Nova\Http\Requests\NovaRequest):(bool))|bool  $callback
+     * @param  (Closure(NovaRequest):(bool))|bool  $callback
      * @return $this
      */
     public function canRun(Closure|bool $callback = true)
@@ -53,7 +54,7 @@ class PennantTool extends ResourceTool
     /**
      * Set the callback used to determine if the resource tool requires confirm password.
      *
-     * @param  (\Closure(\Laravel\Nova\Http\Requests\NovaRequest):(bool))|bool  $callback
+     * @param  (Closure(NovaRequest):(bool))|bool  $callback
      * @return $this
      */
     public function requiresConfirmPassword(Closure|bool $callback = true)
