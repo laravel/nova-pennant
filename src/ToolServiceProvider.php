@@ -4,7 +4,6 @@ namespace Laravel\Nova\PennantTool;
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
-use Laravel\Nova\Events\ServingNova;
 use Laravel\Nova\Nova;
 
 class ToolServiceProvider extends ServiceProvider
@@ -18,13 +17,7 @@ class ToolServiceProvider extends ServiceProvider
             $this->routes();
         });
 
-        Nova::serving(function (ServingNova $event) {
-            Nova::remoteScript(mix('tool.js', 'vendor/nova-pennant'));
-        });
-
-        $this->publishes([
-            __DIR__.'/../dist' => public_path('vendor/nova-pennant'),
-        ], ['nova-assets', 'laravel-assets']);
+        Nova::vite('nova-pennant', __DIR__.'/../dist');
     }
 
     /**
